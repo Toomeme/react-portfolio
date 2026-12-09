@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jacob Toomey — Frontend Engineer</title>
+<meta name="description" content="Jacob Toomey — frontend engineer working on interfaces, motion, and the systems underneath. Author of the williamslike animation library and the Heaven&rsquo;s Pillar game engine." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #f3ede2;
+    --bg-soft: #ebe3d4;
+    --ink: #16140f;
+    --ink-soft: #4a4639;
+    --ink-mute: #837c6a;
+    --rule: #d8cfbd;
+    --accent: #c14a2c;
+    --gold: #b8893a;
+    --silver: #8b8780;
+    --serif: "Shippori Mincho", serif;
+    --sans:  "Geist", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: .35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .25s ease;
+  }
+  nav.scrolled { border-bottom-color: var(--rule); }
+  .nav-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 22px 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: .04em;
+  }
+  .nav-row .mark {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0;
+    font-style: italic;
+  }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { color: var(--ink-soft); transition: color .2s; }
+  .nav-links a:hover { color: var(--accent); }
+  @media (max-width: 600px) { .nav-links { display: none; } }
+
+  /* ---------- Hero ---------- */
+  header.hero {
+    padding: 96px 0 120px;
+    position: relative;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    display: inline-flex; align-items: center; gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .eyebrow::before {
+    content: ""; width: 28px; height: 1px; background: var(--ink-mute);
+  }
+
+  h1.name {
+    font-family: var(--serif);
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+    font-weight: 350;
+    font-size: clamp(64px, 11vw, 168px);
+    line-height: .92;
+    letter-spacing: -.025em;
+    color: var(--ink);
+  }
+  h1.name .italic {
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 80;
+    color: var(--accent);
+  }
+
+  .tagline {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(22px, 2.6vw, 32px);
+    line-height: 1.35;
+    color: var(--ink-soft);
+    margin-top: 48px;
+    max-width: 720px;
+  }
+
+  .hero-meta {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    max-width: 940px;
+  }
+  .meta-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 6px;
+  }
+  .meta-value {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 400;
+    word-break: break-word;
+  }
+  .meta-value a {
+    transition: color .2s;
+  }
+  .meta-value a:hover { color: var(--accent); }
+
+  /* ---------- Section scaffolding ---------- */
+  section {
+    padding: 96px 0;
+    border-top: 1px solid var(--rule);
+    position: relative;
+  }
+  .section-head {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 32px;
+    margin-bottom: 64px;
+    align-items: baseline;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .14em;
+    color: var(--ink-mute);
+    padding-top: 8px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-weight: 350;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -.02em;
+  }
+  .section-title .italic { font-style: italic; color: var(--accent); }
+
+  /* ---------- About ---------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 32px;
+  }
+  .about-body {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.45;
+    max-width: 860px;
+    color: var(--ink);
+  }
+  .about-body em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .about-body p + p { margin-top: 28px; }
+
+  /* ---------- Experience ---------- */
+  .roles { display: flex; flex-direction: column; }
+  .role {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 32px;
+    padding: 32px 0;
+    border-top: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .role:last-child { border-bottom: 1px solid var(--rule); }
+  .role-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .14em;
+    color: var(--ink-mute);
+  }
+  .role-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(22px, 2.4vw, 30px);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .role-company {
+    font-family: var(--sans);
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  .role-desc {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    max-width: 660px;
+  }
+  .role-desc em {
+    font-style: italic;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .role-years {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-mute);
+    letter-spacing: .04em;
+    white-space: nowrap;
+  }
+  @media (max-width: 720px) {
+    .role { grid-template-columns: 1fr; gap: 8px; }
+    .role-years { order: -1; }
+  }
+
+  /* ---------- Projects ---------- */
+  .projects { display: flex; flex-direction: column; gap: 0; }
+  .project {
+    display: grid;
+    grid-template-columns: 80px 1fr 1.1fr;
+    gap: 32px;
+    padding: 48px 0;
+    border-top: 1px solid var(--rule);
+    align-items: start;
+    transition: background .35s ease;
+  }
+  .project:last-child { border-bottom: 1px solid var(--rule); }
+  .project.has-link {
+    cursor: pointer;
+  }
+  .project.has-link:hover {
+    background: var(--bg-soft);
+  }
+    .project.has-link:hover h3{
+    padding-left: 16px;
+        transition: padding .35s ease;
+  }
+  .project-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .14em;
+    color: var(--ink-mute);
+    padding-top: 14px;
+  }
+  .project-title {
+    font-family: var(--serif);
+    font-weight: 350;
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -.015em;
+  }
+  .project-title-link {
+    transition: color .25s;
+    display: inline-block;
+    position: relative;
+  }
+  .project-title-link:hover {
+    color: var(--accent);
+  }
+  .project-title-link::after {
+    content: " →";
+    font-family: var(--sans);
+    font-size: .55em;
+    font-weight: 400;
+    vertical-align: middle;
+    margin-left: 12px;
+    color: var(--accent);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity .25s, transform .25s;
+    display: inline-block;
+  }
+  .project:hover .project-title-link::after {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .project-kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: block;
+  }
+  .project-desc code { font-family: var(--mono); font-size: .88em; }
+  .project-desc {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+  .project-tags {
+    margin-top: 16px;
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .06em;
+    padding: 4px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--ink-soft);
+  }
+
+  /* award rows inside a project block */
+  .awards-list {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--rule);
+  }
+  .award-row {
+    display: grid;
+    grid-template-columns: 92px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    transition: padding-left .25s ease;
+  }
+  .award-row:hover {
+    padding-left: 8px;
+  }
+  .award-row:hover .award-arrow { transform: translateX(2px); color: var(--accent); }
+  .award-medal {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .award-medal.gold { color: var(--gold); }
+  .award-medal.silver { color: var(--silver); }
+  .award-medal .year {
+    color: var(--ink-mute);
+    font-weight: 400;
+  }
+  .award-page {
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  .award-arrow {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--ink-mute);
+    transition: color .2s, transform .2s;
+  }
+  @media (max-width: 860px) {
+    .project { grid-template-columns: 1fr; gap: 16px; padding: 36px 0; }
+    .project.has-link:hover { padding-left: 0; padding-right: 0; }
+    .award-row { grid-template-columns: 92px 1fr auto; }
+  }
+
+  /* ---------- Contact / footer ---------- */
+  footer {
+    padding: 120px 0 64px;
+    border-top: 1px solid var(--rule);
+  }
+  .footer-headline {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(32px, 7.5vw, 96px);
+    line-height: 1.45;
+    letter-spacing: -.025em;
+    margin-bottom: 48px;
+    text-align: center;
+  }
+  .footer-headline .italic { font-style: italic; color: var(--accent); }
+  .footer-headline a {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 4px;
+    transition: color .25s;
+  }
+  .footer-headline a:hover { color: var(--accent); }
+
+  .footer-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-meta a:hover { color: var(--accent); }
+
+  /* ---------- Entrance anim ---------- */
+  .stagger > * {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .stagger > *:nth-child(1) { animation-delay: .05s; }
+  .stagger > *:nth-child(2) { animation-delay: .18s; }
+  .stagger > *:nth-child(3) { animation-delay: .32s; }
+  .stagger > *:nth-child(4) { animation-delay: .46s; }
+  .stagger > *:nth-child(5) { animation-delay: .60s; }
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stagger > * { animation: none; opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-row">
+    <a href="#top" class="mark">Jacob Toomey</a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div id="top" class="wrap">
+
+  <header class="hero stagger">
+    <div class="eyebrow">Frontend Engineer · Connecticut · Open to new roles</div>
+    <h1 class="name"><span class="italic">Jacob Toomey</span></h1>
+    <p class="tagline">
+      Frontend engineer building interfaces and the tools behind them: a physics-based animation library for the web, and a game engine written in C.
+    </p>
+    <div class="hero-meta">
+      <div>
+        <div class="meta-label">Email</div>
+        <div class="meta-value"><a href="mailto:jtoom238@gmail.com">jtoom238@gmail.com</a></div>
+      </div>
+      <div>
+        <div class="meta-label">Phone</div>
+        <div class="meta-value"><a href="tel:+12035251160">203 · 525 · 1160</a></div>
+      </div>
+      <div>
+        <div class="meta-label">GitHub</div>
+        <div class="meta-value"><a href="https://github.com/Toomeme" target="_blank" rel="noopener">@Toomeme</a></div>
+      </div>
+      <div>
+        <div class="meta-label">LinkedIn</div>
+        <div class="meta-value"><a href="https://www.linkedin.com/in/jake-toomey/" target="_blank" rel="noopener">/jake-toomey</a></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="about-grid">
+      <div class="section-num">01 / About</div>
+      <div class="about-body">
+        <p>
+          Five years of shipping production web work, from <em>interface design</em> down to the server it runs on. Along the way I&rsquo;ve built APIs, admin dashboards, and integration layers, and my landing page design has won a Gold and two Silvers at the Educational Advertising Awards.
+        </p>
+        <p>
+          The thread through all of it: I like to understand a system <em>one layer below</em> where I&rsquo;m building. It&rsquo;s why I wrote my own animation library, <em>williamslike</em>, which now runs Goodwin University&rsquo;s web viewbook, and why my side project is a game engine in C that runs on the Sega Saturn, PC, and the browser.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="section-head">
+      <div class="section-num">02 / Work</div>
+      <h2 class="section-title"><span class="italic">Where I&rsquo;ve been building.</span></h2>
+    </div>
+
+    <div class="roles">
+      <article class="role">
+        <div class="role-num">01</div>
+        <div>
+          <div class="role-title">Web Developer</div>
+          <div class="role-company">Goodwin University</div>
+          <p class="role-desc">Built a responsive web version of Goodwin's print admissions viewbook, including its own animation system. Developed williamslike to handle the motion, and subsequently integrated it into the university's web viewbook. Redesigned the university&rsquo;s web presence, contributing to an increase in inquiries and conversions. Maintain the PHP applications, internal tools, and Linux server behind them.</p>
+        </div>
+        <div class="role-years">2022 — Present</div>
+      </article>
+
+      <article class="role">
+        <div class="role-num">02</div>
+        <div>
+          <div class="role-title">Web Developer</div>
+          <div class="role-company">University of Bridgeport</div>
+          <p class="role-desc">Sole designer and developer on three PHP landing pages recognized at the <em>Educational Advertising Awards</em> (Gold 2024; Silver 2024, 2025). Promoted from Junior.</p>
+        </div>
+        <div class="role-years">2022 — Present</div>
+      </article>
+
+      <article class="role">
+        <div class="role-num">03</div>
+        <div>
+          <div class="role-title">Freelance Web Developer</div>
+          <div class="role-company">Independent</div>
+          <p class="role-desc">Full-stack client work: REST and GraphQL APIs, React and TypeScript front ends, admin dashboards, and Squarespace integrations. Wound down in 2025 to focus on Heaven&rsquo;s Pillar.</p>
+        </div>
+        <div class="role-years">2020 — 2025</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head">
+      <div class="section-num">03 / Projects</div>
+      <h2 class="section-title"><span class="italic">Selected work.</span></h2>
+    </div>
+
+    <div class="projects">
+      <article class="project has-link" onclick="window.open('https://dev.goodwin.edu/viewbook/', '_blank', 'noopener')">
+        <div class="project-num">01</div>
+        <div>
+          <span class="project-kicker">Design · Motion · Higher Education</span>
+          <h3 class="project-title">
+            <a class="project-title-link" href="https://dev.goodwin.edu/viewbook/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Goodwin University Viewbook</a>
+          </h3>
+        </div>
+        <div>
+          <p class="project-desc">
+            Goodwin&rsquo;s print admissions viewbook, adapted into a responsive web experience. Motion runs on <strong>williamslike</strong>: entrances replay as you scroll back through, CSS hover transitions share the same spring curves as the JavaScript animations, and multi-step moments like the hero intro cancel cleanly if you scroll away mid-play.
+          </p>
+          <p class="project-desc" style="margin-top:12px">
+            Built to degrade well. Reduced-motion visitors keep background videos on their poster frames, every video has a pause control, and if the script fails, content reveals itself after three seconds.
+          </p>
+          <div class="project-tags">
+            <span class="tag">williamslike</span>
+            <span class="tag">PHP</span>
+            <span class="tag">Bootstrap 5</span>
+            <span class="tag">Accessibility</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project has-link" onclick="window.open('https://toomeme.github.io/williamslike-js/', '_blank', 'noopener')">
+        <div class="project-num">02</div>
+        <div>
+          <span class="project-kicker">Library · JavaScript · Animation</span>
+          <h3 class="project-title">
+            <a class="project-title-link" href="https://toomeme.github.io/williamslike-js/" target="_blank" rel="noopener" onclick="event.stopPropagation()">williamslike.js</a>
+          </h3>
+        </div>
+        <div>
+          <p class="project-desc">
+           A declarative animation library for the web. Animations are configured through HTML attributes rather than individual JavaScript calls. Motion is driven by precomputed physics curves, with adjustable presets for weight, overshoot, anticipation, and squash and stretch. Supports reduced-motion alternatives and multiple rendering paths, falling back from WAAPI's linear() easing to baked keyframes and a shared requestAnimationFrame loop.
+          </p>
+          <div class="project-tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">WAAPI</span>
+            <span class="tag">Animation</span>
+            <span class="tag">Accessibility</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project has-link" onclick="window.open('https://heavenspillar.com/', '_blank', 'noopener')">
+        <div class="project-num">03</div>
+        <div>
+          <span class="project-kicker">Game Engine · Systems · In progress</span>
+          <h3 class="project-title">
+            <a class="project-title-link" href="https://heavenspillar.com/" target="_blank" rel="noopener" onclick="event.stopPropagation()">HEAVEN&rsquo;S PILLAR</a>
+          </h3>
+        </div>
+        <div>
+          <p class="project-desc">
+            A game engine written from scratch in C, targeting the Sega Saturn, PC, and WebAssembly. I built the renderer, netplay layer, and Python asset pipeline. A playable browser demo is available on the project site.
+          </p>
+          <div class="project-tags">
+            <span class="tag">C</span>
+            <span class="tag">Python</span>
+            <span class="tag">Sega Saturn</span>
+            <span class="tag">WebAssembly</span>
+            <span class="tag">Renderer</span>
+            <span class="tag">Netplay</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-num">04</div>
+        <div>
+          <span class="project-kicker">API · Integration</span>
+          <h3 class="project-title">Microsoft GraphQL Translation API</h3>
+        </div>
+        <div>
+          <p class="project-desc">
+            A glue API that parses GraphQL query responses into generic, sanitized JSON &mdash; letting any frontend dashboard consume the data without writing its own parser.
+          </p>
+          <div class="project-tags">
+            <span class="tag">GraphQL</span>
+            <span class="tag">JSON</span>
+            <span class="tag">Microsoft</span>
+            <span class="tag">Integration</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-num">05</div>
+        <div>
+          <span class="project-kicker">API · Dashboard · Squarespace</span>
+          <h3 class="project-title">Little Friends Play Space</h3>
+        </div>
+        <div>
+          <p class="project-desc">
+            Built a pricing and scheduling API for a Squarespace site, along with an administrative dashboard the staff used to manage bookings and pricing. <em style="color:var(--ink-mute)">(Business closed in 2025.)</em>
+          </p>
+          <div class="project-tags">
+            <span class="tag">Squarespace</span>
+            <span class="tag">REST API</span>
+            <span class="tag">Scheduling</span>
+            <span class="tag">CRUD</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="footer-headline">
+      <p>Got something to build?</p>
+      <p><em><a href="mailto:jtoom238@gmail.com">Let&rsquo;s talk.</a></em></p>
+    </div>
+    <div class="footer-meta">
+      <div>
+        <a href="mailto:jtoom238@gmail.com">jtoom238@gmail.com</a>
+        &nbsp;·&nbsp;
+        <a href="tel:+12035251160">203 525 1160</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/Toomeme" target="_blank" rel="noopener">GitHub</a>
+        &nbsp;·&nbsp;
+        <a href="https://www.linkedin.com/in/jake-toomey/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div>© 2026 Jacob Toomey</div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 12);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+</script>
+
+</body>
+</html>
